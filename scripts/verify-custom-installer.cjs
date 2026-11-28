@@ -15,7 +15,7 @@ async function main(){
  const appPackage=JSON.parse(asar.extractFile(archive,'package.json'));assert.equal(appPackage.version,version);
  const wizard=JSON.parse(asar.extractFile(path.join(root,'dist/Lunelle-Installer-win32-x64/resources/app.asar'),'installer-ui/package.json'));assert.equal(wizard.version,version);
  const files=asar.listPackage(archive),artwork={};
- for(const suffix of ['classic/shared-walk/walk.webp','queen/v2/walk.webp']){
+ for(const suffix of ['classic/shared-walk/walk.webp']){
   const name=files.find(f=>f.replaceAll('\\','/').endsWith(suffix));assert.ok(name,suffix);
   const shipped=crypto.createHash('sha256').update(asar.extractFile(archive,name.slice(1))).digest('hex');
   assert.equal(shipped,await hash(path.join(root,'assets/characters',suffix)));artwork[suffix]=shipped;

@@ -71,11 +71,9 @@
 
 <sub>本节均为运行相位图，静态展示不替代完整动画。</sub>
 
-## 同一角色，两种年龄形态
+## 侧面散步
 
-萝莉与御姐是同一个 Lunelle 的不同年龄形态。经典形态保留骷髅发饰、白袜与月亮鞋；成年形态使用暗月长裙与月牙座。两者都以完整侧面行走，按相同的换腿、落脚和摆臂节奏播放，72 帧、每轮 1.44 秒。
-
-<p align="center"><a href="images/ages-side-walk.webp"><img src="images/ages-side-walk.webp" width="760" alt="同一角色的萝莉与成年形态侧面行走" /></a></p>
+<p align="center"><img src="../assets/characters/classic/shared-walk/walk.webp" width="420" alt="经典形态侧面行走" /></p>
 
 萝莉散步时放下抱枕，侧脸只露出一只眼睛，肩膀、身体与鞋子朝向一致。左右手使用独立的侧面素材，并按远近关系由头发、身体自然遮挡。坐姿休息与其他动作继续保留原有造型。
 
@@ -89,7 +87,7 @@
 <tr><th>额度手账</th><th>设置手册</th></tr>
 <tr>
 <td align="center" valign="top"><a href="images/quota-panel-restored-hd.png"><img src="images/quota-panel-restored-hd.png" width="340" alt="实际额度手账界面，使用演示数据" /></a></td>
-<td align="center" valign="top"><a href="images/appearance-settings-current.png"><img src="images/appearance-settings-current.png" width="400" alt="当前无边框设置手册" /></a></td>
+<td align="center" valign="top"><a href="images/readme/settings-full.png"><img src="images/readme/settings-full.png" width="400" alt="当前无边框设置手册" /></a></td>
 </tr>
 </table>
 

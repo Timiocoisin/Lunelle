@@ -18,7 +18,7 @@
 
 <br />
 
-<p><a href="docs/releases/v0.3.32.md"><img src="docs/images/readme/version.png" width="116" height="22" alt="本地构建 v0.3.32" /></a> <a href="#download"><img src="docs/images/readme/platform.png" width="102" height="22" alt="Windows x64" /></a> <a href="LICENSE"><img src="docs/images/readme/license.png" width="81" height="22" alt="code MIT" /></a></p>
+<p><a href="docs/releases/v0.3.32.md"><img src="docs/images/readme/version.png" width="116" height="22" alt="当前源码 v0.3.33" /></a> <a href="#download"><img src="docs/images/readme/platform.png" width="102" height="22" alt="Windows x64" /></a> <a href="LICENSE"><img src="docs/images/readme/license.png" width="81" height="22" alt="code MIT" /></a></p>
 
 **[下载 Windows 版](#download)　·　[翻开手账](#journal)　·　[看看她的日常](#motion)　·　[设计画册](docs/DESIGN.md)**
 
@@ -36,47 +36,35 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><b>同一个她，两个年纪</b><br /><br />从抱着星星的少女，到身着暗月长裙的成年形态；在设置里随时切换。</td>
+<td width="33%" valign="top"><b>留在桌边的她</b><br /><br />淡紫卷发、星星抱枕与月亮鞋，安静陪伴，也回应你的轻点。</td>
 <td width="34%" valign="top"><b>一页看清工作日常</b><br /><br />Codex 额度、重置时间、本机用量与城市天气，收在同一本手账里。</td>
 <td width="33%" valign="top"><b>桌边的小小回应</b><br /><br />左键互动，拖动换个位置，右键展开陪伴；安静片刻，她会继续散步。</td>
 </tr>
 </table>
 
 <a id="character"></a>
-## 01 · 同一个她，不同的年纪
+## 01 · 抱着星星，留在桌边
 
-星星抱枕、骷髅发饰和月亮鞋，是她年少时的模样；银紫卷发、暗月长裙与月牙座，属于长大后的她。两种外观延续同一个 Lunelle 的角色设定，各自保留服装、配饰与身体比例。
+星星抱枕、骷髅发饰与月亮鞋，构成 Lunelle 熟悉的模样。坐下时抱着星星，起身后放下抱枕，以侧面姿态在桌边走一小段。
 
-<p align="center"><a href="docs/images/readme/cover.png"><img src="docs/images/readme/cover.png" width="900" alt="Lunelle 双形态画册：经典淡紫少女与成年暗月女王" /></a></p>
+<p align="center"><a href="assets/characters/classic/shared-walk/walk.webp"><img src="assets/characters/classic/shared-walk/walk.webp" width="420" alt="Lunelle 实际侧面行走，点击查看原尺寸" /></a></p>
 
-<p align="center"><a href="docs/images/ages-side-walk.webp"><img src="docs/images/readme/walk-ages-preview.webp" width="800" alt="两种年龄形态的实际行走画面：经典少女与成年女王均以侧面视角按同一节奏散步" /></a></p>
-
-<p align="center"><sub>从年少到长大，同一个她，走过桌边的一小段路。<br />实际行走展示 · 点击查看原尺寸</sub></p>
-
-| 形态 | 留在桌边的模样 |
-| :--- | :--- |
-| **经典 · 淡紫少女** | 淡紫卷发、骷髅发饰、层叠裙装、白袜与月亮鞋。休息时抱着星星，散步时放下抱枕。 |
-| **御姐 · 暗月女王** | 银紫长卷发、月亮饰物与暗月长裙。休息时坐在月牙座上，展开手账后使用专属陪伴坐姿。 |
-
-在 **「设置手册 → 外观 → 角色形象」** 中选择，立即切换并自动保存。两种形态均支持呼吸、眨眼、歪头、点头、挥手、拖放落地、散步与面板陪伴。
-
-坐下时，各有自己的姿态；走动时，延续同样的节奏。你可以随时切换，选一位陪今天的自己。
+<p align="center"><sub>72 帧，1.44 秒。走过桌边的一小段路，再回到你的身旁。</sub></p>
 
 <a id="journal"></a>
 ## 02 · 右键，翻开一页手账
 
-还剩多少额度，何时重置，今天用了多少 token——这些工作中的小问题，都可以在同一页里找到答案。经典形态趴在纸边，成年形态坐在月牙座上，陪你读完这一页。
+还剩多少额度，何时重置，今天用了多少 token——这些工作中的小问题，都可以在同一页里找到答案。她趴在纸边，陪你读完这一页。
 
 <table>
-<tr><th width="28%">额度手账 · 萝莉</th><th width="28%">额度手账 · 御姐</th><th width="44%">设置手册</th></tr>
+<tr><th width="45%">额度手账</th><th width="55%">设置手册</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="docs/images/readme/panel-classic.png"><img src="docs/images/readme/panel-classic.png" width="240" alt="萝莉形态的完整额度手账，点击查看高清原图" /></a></td>
-<td align="center" valign="middle"><a href="docs/images/readme/panel-queen.png"><img src="docs/images/readme/panel-queen.png" width="240" alt="御姐形态的完整额度手账，点击查看高清原图" /></a></td>
+<td align="center" valign="middle"><a href="docs/images/readme/panel-classic.png"><img src="docs/images/readme/panel-classic.png" width="330" alt="经典形态的完整额度手账，点击查看高清原图" /></a></td>
 <td align="center" valign="middle"><a href="docs/images/readme/settings-full.png"><img src="docs/images/readme/settings-full.png" width="350" alt="完整设置手册，上下居中展示，点击查看三倍分辨率截图" /></a></td>
 </tr>
 </table>
 
-<p align="center"><sub>两种陪伴姿态，同一本额度手账。设置页完整展示，点击图片可查看高清原图。</sub></p>
+<p align="center"><sub>趴在纸边，翻开手账。设置页完整展示，点击图片可查看高清原图。</sub></p>
 
 | 一眼可见 | 具体内容 |
 | :--- | :--- |
@@ -95,20 +83,20 @@
 轻点一下，她会先停稳，再回应一次小动作。按住拖动，她收起双腿；松手后，裙摆轻轻落回坐姿。每次互动都会重新留出一段安静的休息时间，之后再继续散步。
 
 <table>
-<tr><th>动作</th><th width="44%">经典 · 淡紫少女</th><th width="44%">御姐 · 暗月女王</th></tr>
-<tr><td align="center" valign="middle"><b>01</b><br />待机呼吸</td><td align="center" valign="middle"><a href="docs/images/readme/classic-breathe.png"><img src="docs/images/readme/classic-breathe.png" width="300" alt="萝莉01 · 待机呼吸完整动作实图" /></a></td><td align="center" valign="middle"><a href="docs/images/readme/queen-breathe.png"><img src="docs/images/readme/queen-breathe.png" width="300" alt="御姐01 · 待机呼吸完整动作实图" /></a></td></tr>
-<tr><td align="center" valign="middle"><b>02</b><br />眨眼</td><td align="center" valign="middle"><a href="docs/images/readme/classic-blink.png"><img src="docs/images/readme/classic-blink.png" width="300" alt="萝莉02 · 眨眼完整动作实图" /></a></td><td align="center" valign="middle"><a href="docs/images/readme/queen-blink.png"><img src="docs/images/readme/queen-blink.png" width="300" alt="御姐02 · 眨眼完整动作实图" /></a></td></tr>
-<tr><td align="center" valign="middle"><b>03</b><br />歪头</td><td align="center" valign="middle"><a href="docs/images/readme/classic-tilt.png"><img src="docs/images/readme/classic-tilt.png" width="300" alt="萝莉03 · 歪头完整动作实图" /></a></td><td align="center" valign="middle"><a href="docs/images/readme/queen-tilt.png"><img src="docs/images/readme/queen-tilt.png" width="300" alt="御姐03 · 歪头完整动作实图" /></a></td></tr>
-<tr><td align="center" valign="middle"><b>04</b><br />点头</td><td align="center" valign="middle"><a href="docs/images/readme/classic-nod.png"><img src="docs/images/readme/classic-nod.png" width="300" alt="萝莉04 · 点头完整动作实图" /></a></td><td align="center" valign="middle"><a href="docs/images/readme/queen-nod.png"><img src="docs/images/readme/queen-nod.png" width="300" alt="御姐04 · 点头完整动作实图" /></a></td></tr>
-<tr><td align="center" valign="middle"><b>05</b><br />挥手</td><td align="center" valign="middle"><a href="docs/images/readme/classic-wave.png"><img src="docs/images/readme/classic-wave.png" width="300" alt="萝莉05 · 挥手完整动作实图" /></a></td><td align="center" valign="middle"><a href="docs/images/readme/queen-wave.png"><img src="docs/images/readme/queen-wave.png" width="300" alt="御姐05 · 挥手完整动作实图" /></a></td></tr>
-<tr><td align="center" valign="middle"><b>06</b><br />拎起与落地</td><td align="center" valign="middle"><a href="docs/images/readme/classic-lift.png"><img src="docs/images/readme/classic-lift.png" width="145" alt="萝莉拎起完整动作相位" /></a><a href="docs/images/readme/classic-land.png"><img src="docs/images/readme/classic-land.png" width="145" alt="萝莉落地完整动作相位" /></a><br /><sub>拎起 / 落地</sub></td><td align="center" valign="middle"><a href="docs/images/readme/queen-lift.png"><img src="docs/images/readme/queen-lift.png" width="145" alt="御姐拎起完整动作相位" /></a><a href="docs/images/readme/queen-land.png"><img src="docs/images/readme/queen-land.png" width="145" alt="御姐落地完整动作相位" /></a><br /><sub>拎起 / 落地</sub></td></tr>
-<tr><td align="center" valign="middle"><b>07</b><br />附近散步</td><td align="center" valign="middle"><a href="assets/characters/classic/shared-walk/walk.webp"><img src="assets/characters/classic/shared-walk/walk.webp" width="300" alt="萝莉完整72帧行走循环" /></a></td><td align="center" valign="middle"><a href="assets/characters/queen/v2/walk.webp"><img src="assets/characters/queen/v2/walk.webp" width="300" alt="御姐完整72帧行走循环" /></a></td></tr>
-<tr><td align="center" valign="middle"><b>08</b><br />面板陪伴</td><td align="center" valign="middle"><a href="docs/images/readme/classic-companion.png"><img src="docs/images/readme/classic-companion.png" width="300" alt="萝莉08 · 面板陪伴完整动作实图" /></a></td><td align="center" valign="middle"><a href="docs/images/readme/queen-companion.png"><img src="docs/images/readme/queen-companion.png" width="300" alt="御姐08 · 面板陪伴完整动作实图" /></a></td></tr>
+<tr><th>动作</th><th>完整动作实图</th></tr>
+<tr><td align="center" valign="middle"><b>01</b><br />待机呼吸</td><td align="center" valign="middle"><a href="docs/images/readme/classic-breathe.png"><img src="docs/images/readme/classic-breathe.png" width="300" alt="萝莉01 · 待机呼吸完整动作实图" /></a></td></tr>
+<tr><td align="center" valign="middle"><b>02</b><br />眨眼</td><td align="center" valign="middle"><a href="docs/images/readme/classic-blink.png"><img src="docs/images/readme/classic-blink.png" width="300" alt="萝莉02 · 眨眼完整动作实图" /></a></td></tr>
+<tr><td align="center" valign="middle"><b>03</b><br />歪头</td><td align="center" valign="middle"><a href="docs/images/readme/classic-tilt.png"><img src="docs/images/readme/classic-tilt.png" width="300" alt="萝莉03 · 歪头完整动作实图" /></a></td></tr>
+<tr><td align="center" valign="middle"><b>04</b><br />点头</td><td align="center" valign="middle"><a href="docs/images/readme/classic-nod.png"><img src="docs/images/readme/classic-nod.png" width="300" alt="萝莉04 · 点头完整动作实图" /></a></td></tr>
+<tr><td align="center" valign="middle"><b>05</b><br />挥手</td><td align="center" valign="middle"><a href="docs/images/readme/classic-wave.png"><img src="docs/images/readme/classic-wave.png" width="300" alt="萝莉05 · 挥手完整动作实图" /></a></td></tr>
+<tr><td align="center" valign="middle"><b>06</b><br />拎起与落地</td><td align="center" valign="middle"><a href="docs/images/readme/classic-lift.png"><img src="docs/images/readme/classic-lift.png" width="145" alt="萝莉拎起完整动作相位" /></a><a href="docs/images/readme/classic-land.png"><img src="docs/images/readme/classic-land.png" width="145" alt="萝莉落地完整动作相位" /></a><br /><sub>拎起 / 落地</sub></td></tr>
+<tr><td align="center" valign="middle"><b>07</b><br />附近散步</td><td align="center" valign="middle"><a href="assets/characters/classic/shared-walk/walk.webp"><img src="assets/characters/classic/shared-walk/walk.webp" width="300" alt="萝莉完整72帧行走循环" /></a></td></tr>
+<tr><td align="center" valign="middle"><b>08</b><br />面板陪伴</td><td align="center" valign="middle"><a href="docs/images/readme/classic-companion.png"><img src="docs/images/readme/classic-companion.png" width="300" alt="萝莉08 · 面板陪伴完整动作实图" /></a></td></tr>
 </table>
 
-<p align="center"><sub>两种形态的八类动作完整展开。静态图取自实际渲染器，记录动作相位；散步展示完整循环。点击任一图片查看原尺寸。</sub></p>
+<p align="center"><sub>八类动作完整展开。静态图取自实际渲染器，记录动作相位；散步展示完整循环。点击任一图片查看原尺寸。</sub></p>
 
-她大部分时间坐着陪伴。空闲约 **15–25 秒** 后，会在当前屏幕内散步一趟，约 **8–15 秒**，再回到坐姿。两种年龄形态都采用侧面行走，换腿、落脚与摆臂节奏一致。
+她大部分时间坐着陪伴。空闲约 **15–25 秒** 后，会在当前屏幕内散步一趟，约 **8–15 秒**，再回到坐姿。散步采用侧面行走，换腿、落脚与摆臂沿用同一节奏。
 
 鼠标从身边经过，她继续走动；点击、拖动或翻开手账，她便把注意力交还给你。临时散步不会覆盖手动保存的位置。
 
@@ -152,7 +140,7 @@
 <details>
 <summary>版本、校验与安装说明</summary>
 
-本文与本地构建对应 **v0.3.32**，已发布版本以发布页为准。
+当前源码为 **v0.3.33**，仅保留经典形态。下方 v0.3.32 为历史安装包，尚未包含本次移除改动；运行当前版本请使用下方源码启动步骤。
 
 - 本地安装包：`installers/Lunelle-Setup-0.3.32-x64.exe`
 - [v0.3.32 更新说明](docs/releases/v0.3.32.md) · [SHA-256 清单](docs/releases/SHA256SUMS-v0.3.32.txt)

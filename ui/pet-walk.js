@@ -1,5 +1,5 @@
 'use strict';
-// Classic artwork retargeted to the shared queen gait; complete-frame playback.
+// Complete-frame playback for the classic character.
 (()=>{
  const pet=document.getElementById('pet'),rig=document.getElementById('walk-rig'),canvas=document.createElement('canvas');
  canvas.id='walk-canvas';canvas.width=canvas.height=640;rig.appendChild(canvas);
@@ -31,7 +31,7 @@
   ctx.drawImage(raster,0,0);ctx.setTransform(1,0,0,1,0,0);
   last={...selection,time:milliseconds};
  }
- function tick(now){if(!running)return;if(window.xyPetSkin?.state.selected==='queen'){raf=requestAnimationFrame(tick);return;}void render(distanceDriven?travelTime:now-start).catch(error=>console.error('Walk frame unavailable',error));raf=requestAnimationFrame(tick);}
+ function tick(now){if(!running)return;void render(distanceDriven?travelTime:now-start).catch(error=>console.error('Walk frame unavailable',error));raf=requestAnimationFrame(tick);}
  function startWalk(){if(running)return;running=true;start=performance.now();distanceDriven=false;lastPosition=null;travelTime=0;void render(0);raf=requestAnimationFrame(tick);}
  function stopWalk(){running=false;cancelAnimationFrame(raf);}
  function setFacing(value){const next=value==='left'?'left':'right';if(next===facing)return;facing=next;if(ready)void render(last?.time??travelTime);}

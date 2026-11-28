@@ -1,5 +1,5 @@
 'use strict';
-// Both appearances share the reviewed 72-frame measured gait and travel clock.
+// The classic character uses a 72-frame measured gait and travel clock.
 ((root,factory)=>{const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.xyWalkTimeline=api;})(globalThis,()=>{
  const cycle=1440,frameMs=20,frames=72,cycleFrames=72,stride=125,referenceSize=640;
  const wrap=(value,length)=>((value%length)+length)%length;

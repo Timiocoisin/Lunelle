@@ -3,7 +3,7 @@ import numpy as np,json,math
 from scipy.ndimage import gaussian_filter1d
 from scipy.interpolate import CubicSpline
 from PIL import Image,ImageDraw
-OUT=Path('artifacts/queen-walk-mocap');d=np.load(OUT/'07_04-joints.npz');names=list(d['names']);idx={n:i for i,n in enumerate(names)};p=d['positions'][139:314].copy();root=p[:,idx['Hips']].copy()
+OUT=Path('artifacts/walk-mocap');d=np.load(OUT/'07_04-joints.npz');names=list(d['names']);idx={n:i for i,n in enumerate(names)};p=d['positions'][139:314].copy();root=p[:,idx['Hips']].copy()
 # Remove travel only; retain measured vertical weight transfer.
 p[:,:,0]-=root[:,None,0];p[:,:,2]-=root[:,None,2]
 t=np.linspace(0,1,len(p));p-=t[:,None,None]*(p[-1]-p[0])[None]

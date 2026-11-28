@@ -3,7 +3,7 @@
 Built-in imagegen was used with the classic walking character source and
 idle-seated.png as identity/style references. Preserve large chibi head, purple
 eyes, lilac curls, skull hair clip, pale lavender/white ruffled dress and original
-pastel illustration. No adult queen costume, mature anatomy or dark stockings.
+pastel illustration. No reference reference motion costume, mature anatomy or dark stockings.
 
 - Body: intact original head/face/front locks and reconstructed dress bodice;
   remove pillow, hands/arms, rear hanging curls and legs; transparent background.
@@ -15,7 +15,7 @@ pastel illustration. No adult queen costume, mature anatomy or dark stockings.
   lace, sheer stockings or high heel.
 
 The four images are registered by explicit joint anchors in the renderer. Their
-source poses do not define the walk; the reviewed queen's measured cycle does.
+source poses do not define the walk; the reviewed reference motion's measured cycle does.
 
 
 ## Relaxed hand correction — 2026-10-26

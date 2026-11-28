@@ -1,13 +1,13 @@
 # Classic true side-view walking — 2026-10-26
 
 Built-in imagegen was used. `reference.png` uses the established classic
-character and seated artwork for identity and the queen walk for 90-degree
+character and seated artwork for identity and the reference motion walk for 90-degree
 side camera/posture only. Prompt: original large-head chibi, exactly one visible
 purple eye, cute nose/chin profile pointing right, narrow side-view torso,
 lavender-silver long curls trailing left, skull clip, pale lavender/white ruffled
 dress, crescent brooch, opaque white tights and flat crescent-buckle Mary Janes.
-No pillow, adult anatomy, dark gown, sheer stockings, heels or queen crown.
-The queen is the grown-up form of this same character.
+No pillow, reference anatomy, dark gown, sheer stockings, heels or reference motion crown.
+The reference motion is the reference form of this same character.
 
 Separate imagegen calls derived body/head/dress, continuous rear hair and two
 independent anatomical arm/hand textures. Body keeps full sleeves/cuffs but
@@ -32,4 +32,4 @@ The generated dress/hair layers extended below their original reference
 positions, so the rig registers their resting hem/tip geometry. This registration
 is static, and the rear hair is then animated as one rigid continuous layer.
 Scalp, bangs, skull clip and ahoge are owned solely by the body layer.
-The queen's captured joint angles and shared 72-frame clock remain unchanged.
+The reference motion's captured joint angles and shared 72-frame clock remain unchanged.

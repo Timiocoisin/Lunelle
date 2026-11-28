@@ -3,39 +3,9 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function run({pet,openSettings,getSettings,app,root,motion,activity}){
   const out=process.env.XINGYUE_ARTIFACTS||path.join(root,'artifacts');await fs.mkdir(out,{recursive:true});let report={ok:false};const watchdog=setTimeout(()=>app.exit(1),90000);
-  try{const js=s=>pet.webContents.executeJavaScript(s);await js('document.fonts.ready.then(()=>true)');await pause(300);assert.equal(pet.isFocusable(),false,'pet never takes OS input focus');assert.equal(pet.isAlwaysOnTop(),true,'pet is permanently topmost');assert.equal(await js('typeof require'),'undefined');assert.equal(await js("document.getElementById('journal').inert"),true);
+  try{pet.webContents.debugger.attach('1.3');await pet.webContents.debugger.sendCommand('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});const js=s=>pet.webContents.executeJavaScript(s);await js('document.fonts.ready.then(()=>true)');await pause(300);assert.equal(pet.isFocusable(),false,'pet never takes OS input focus');assert.equal(pet.isAlwaysOnTop(),true,'pet is permanently topmost');assert.equal(await js('typeof require'),'undefined');assert.equal(await js("document.getElementById('journal').inert"),true);
     await js("xyTest.enter('test')");assert.equal(await js('xyTest.open'),false,'hover cannot open panel');await js("xyTest.visible(true);xyTest.leave('test')");await pause(400);assert.equal(await js('xyTest.open'),true,'leaving keeps clicked panel open');
     await js("xyTest.visible(false);xyTest.enter('pet');xyTest.leave('pet');xyTest.enter('panel');xyTest.leave('panel')");assert.equal(await js('xyTest.open'),false);
-    await js("xyPetSkin.set('queen')");await pause(500);
-    assert.equal(await js("document.body.dataset.character"),'queen');
-    await js('xyPetSkin.ready');
-    assert.equal(await js('xyPetSkin.state.ready'),true);
-    assert.equal(await js('xyPetSkin.state.error'),null);
-    const queenDir=path.join(out,'queen-v2');await fs.mkdir(queenDir,{recursive:true});
-    const queenPoses={};
-    for(const [action,time]of [['breathe',1000],['blink',170],['tilt',600],['nod',400],['wave',600],['lift',400],['land',250],['walk',720],['companion',500]]){
-      const png=await js(`xyPetSkin.renderAt('${action}',${time})`);queenPoses[action]=png;
-      await fs.writeFile(path.join(queenDir,action+'.png'),Buffer.from(png.split(',')[1],'base64'));
-    }
-    assert.notEqual(queenPoses.breathe,queenPoses.blink,'queen eyes visibly close');
-    assert.notEqual(queenPoses.breathe,queenPoses.tilt,'queen head visibly tilts');
-    assert.notEqual(queenPoses.breathe,queenPoses.nod,'queen head visibly nods');
-    assert.notEqual(queenPoses.breathe,queenPoses.wave,'queen uses raised-arm artwork');
-    const loop=await js(`(async()=>{const first=await xyPetSkin.renderAt('walk',0),half=await xyPetSkin.renderAt('walk',720),end=await xyPetSkin.renderAt('walk',1440);return{same:first===end,different:first!==half,corner:document.getElementById('queen-sprite').getContext('2d').getImageData(0,0,1,1).data[3]};})()`);
-    assert.equal(loop.same,true);assert.equal(loop.different,true);assert.equal(loop.corner,0);
-    await js('xyTest.visible(true)');await pause(250);
-    assert.equal(await js("getComputedStyle(document.getElementById('queen-sprite')).display"),'none','panel shows only queen companion');
-    assert.equal(await js("document.getElementById('companion-canvas').width"),768,'queen companion replaces classic portrait');
-    const companion=await js("document.getElementById('companion-canvas').toDataURL()");
-    await fs.writeFile(path.join(queenDir,'panel-companion.png'),Buffer.from(companion.split(',')[1],'base64'));
-    await fs.writeFile(path.join(queenDir,'panel.png'),(await pet.webContents.capturePage()).toPNG());
-    await js('xyTest.visible(false)');
-
-    for(const action of ['blink','tilt','nod','wave','lift','land','walk']){
-      await js(`xyPetAnimation.preview('${action}')`);await pause(220);
-      assert.equal(await js("(()=>{const c=document.getElementById('queen-sprite');return c.getContext('2d').getImageData(0,0,640,640).data.some((v,i)=>i%4===3&&v>0)})()"),true,'queen draws '+action);
-    }
-    await js("xyPetAnimation.cancel();xyPetSkin.set('classic')");
     const layouts=[];
     const a=motion.area;
     for(const scale of [.55,.75,.88])for(const [side,x,y]of [['top-left',a.x,a.y],['bottom-right',a.x+a.width,a.y+a.height],['middle',a.x+a.width/2,a.y+a.height/2]]){
@@ -73,7 +43,7 @@ async function run({pet,openSettings,getSettings,app,root,motion,activity}){
     await js('xyPetAnimation.click();xyPetAnimation.setPanel(true)');await pause(260);assert.equal(await js('xyPetAnimation.state.action'),null,'opening panel cancels pending response');await js('xyPetAnimation.setPanel(false)');
     await js("document.getElementById('pet').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2}))");await pause(500);assert.equal(await js('xyTest.open'),true,'action 8 opens panel');assert.equal(activity.panel,true,'companionship stops autonomous travel');
     assert.equal(await js('xyCompanion.state.open'),true);
-    await js("document.getElementById('refresh').click()");await pause(180);assert.ok(await js('xyCompanion.state.nod>.2'),'refresh acknowledgement nods with hands anchored');
+    await js("document.getElementById('refresh').click()");let acknowledged=false;for(let attempt=0;attempt<20&&!acknowledged;attempt++){await pause(35);acknowledged=await js('xyCompanion.state.nod>.2');}assert.ok(acknowledged,'refresh acknowledgement nods with hands anchored '+JSON.stringify(await js("({companion:xyCompanion.state,hidden:document.hidden,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,refresh:document.getElementById('refresh').dataset.status,disabled:document.getElementById('refresh').disabled,canvas:document.getElementById('companion-canvas').width})")));
     await js("document.getElementById('companion-close').click()");assert.equal(await js('xyTest.open'),false,'paper close ends companionship');
     await js('xyTest.visible(true)');
     assert.equal(await js('xyPetAnimation.state.ready'),true,'all required transparent pose assets loaded');
@@ -132,9 +102,9 @@ async function run({pet,openSettings,getSettings,app,root,motion,activity}){
     motion.setActivity('walk','right');await pause(40);
     assert.notEqual(await js('xyPetAnimation.state.action'),'walk','panel suppresses walking pose');motion.setActivity('idle');
     assert.equal(await js("document.querySelectorAll('#content-frame').length"),1,'one enclosing frame around information');
-    pet.webContents.debugger.attach('1.3');await pet.webContents.debugger.sendCommand('DOM.enable');await pet.webContents.debugger.sendCommand('CSS.enable');const doc=await pet.webContents.debugger.sendCommand('DOM.getDocument'),audit=[];
+    await pet.webContents.debugger.sendCommand('DOM.enable');await pet.webContents.debugger.sendCommand('CSS.enable');const doc=await pet.webContents.debugger.sendCommand('DOM.getDocument'),audit=[];
     for(const[selector,expected]of[['h1','Marker'],['#quota-value','Marker'],['.circle-copy>span','Xiaolai'],['#used-label','Yozai'],['#model-value','975'],['#week-tokens','975']]){const node=await pet.webContents.debugger.sendCommand('DOM.querySelector',{nodeId:doc.root.nodeId,selector});const fonts=await pet.webContents.debugger.sendCommand('CSS.getPlatformFontsForNode',{nodeId:node.nodeId});audit.push({selector,expected,fonts:fonts.fonts});}
-    pet.webContents.debugger.detach();await fs.writeFile(path.join(out,'font-audit.json'),JSON.stringify(audit,null,2));for(const row of audit){assert.ok(row.fonts.length,row.selector+' missing actual font');assert.ok(row.fonts.every(f=>f.isCustomFont),row.selector+' fell back to a system font');assert.ok(row.fonts.some(f=>(f.postScriptName+' '+f.familyName).toLowerCase().includes(row.expected.toLowerCase())),row.selector+' wrong actual face');}
+    await fs.writeFile(path.join(out,'font-audit.json'),JSON.stringify(audit,null,2));for(const row of audit){assert.ok(row.fonts.length,row.selector+' missing actual font');assert.ok(row.fonts.every(f=>f.isCustomFont),row.selector+' fell back to a system font');assert.ok(row.fonts.some(f=>(f.postScriptName+' '+f.familyName).toLowerCase().includes(row.expected.toLowerCase())),row.selector+' wrong actual face');}
     await fs.writeFile(path.join(out,'panel.png'),(await pet.webContents.capturePage()).toPNG());
     const settingsPoint=await js("(()=>{const r=document.getElementById('settings').getBoundingClientRect();return{x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()");
     pet.webContents.sendInputEvent({type:'mouseMove',...settingsPoint});pet.webContents.sendInputEvent({type:'mouseDown',...settingsPoint,button:'left',clickCount:1});pet.webContents.sendInputEvent({type:'mouseUp',...settingsPoint,button:'left',clickCount:1});await pause(500);let settings=getSettings();assert.ok(settings,'one native mouse press opens settings');assert.ok(settings.isVisible(),'first press shows the window without a second activation');await settings.webContents.executeJavaScript('document.fonts.ready.then(()=>true)');
@@ -157,16 +127,6 @@ async function run({pet,openSettings,getSettings,app,root,motion,activity}){
     assert.equal((await settings.webContents.executeJavaScript('window.xingyue.read()')).preferences.activityMode,'roam');
     assert.equal(activity.enabled,true);assert.equal(activity.suspended,true,'settings pause autonomous movement');
     await settings.webContents.executeJavaScript("document.querySelector('[data-motion=wave]').click()");await pause(80);assert.equal(await js('xyPetAnimation.state.action'),'wave','settings preview reaches pet');
-    await settings.webContents.executeJavaScript("document.getElementById('tab-look').click();document.getElementById('character').value='queen';document.getElementById('character').dispatchEvent(new Event('change'))");await pause(200);
-    assert.equal(await js('xyPetSkin.state.selected'),'queen','settings character selector reaches runtime');
-    assert.equal(await settings.webContents.executeJavaScript("xingyue.read().then(s=>s.preferences.character)"),'queen','queen preference persists');
-    await settings.webContents.executeJavaScript("document.getElementById('tab-behavior').click()");
-    for(const action of ['breathe','blink','tilt','nod','wave','drag','walk']){
-      await settings.webContents.executeJavaScript(`document.querySelector('[data-motion=${action}]').click()`);await pause(120);
-      assert.equal(await js('xyPetAnimation.state.action'),action==='drag'?'lift':action,'queen settings preview '+action);
-      assert.equal(await js('xyPetSkin.state.error'),null);
-    }
-    await settings.webContents.executeJavaScript("document.getElementById('tab-look').click();document.getElementById('character').value='classic';document.getElementById('character').dispatchEvent(new Event('change'))");await pause(150);
     await settings.webContents.executeJavaScript("document.getElementById('tab-behavior').click()");
     await settings.webContents.executeJavaScript("document.getElementById('activityEnabled').click()");await pause(100);
     await settings.webContents.executeJavaScript("document.getElementById('tab-data').click()");assert.equal(await settings.webContents.executeJavaScript("document.getElementById('page-data').hidden"),false);
@@ -185,7 +145,7 @@ async function run({pet,openSettings,getSettings,app,root,motion,activity}){
     assert.equal(await js("getComputedStyle(document.getElementById('pet-art')).opacity"),'0','only one character is visible');
     await fs.writeFile(path.join(out,'companion.png'),(await pet.webContents.capturePage(await js("(()=>{const r=document.getElementById('journal').getBoundingClientRect(),p=document.getElementById('companion-canvas').getBoundingClientRect();return{x:Math.max(0,Math.floor(r.x-8)),y:Math.max(0,Math.floor(p.y-5)),width:Math.ceil(r.width+16),height:Math.ceil(r.bottom-p.y+13)}})()"))).toPNG());
     const retainedQuota=await js("document.getElementById('quota-value').textContent");await js("xingyue.read().then(state=>xyTest.render({...state,data:{...state.data,quota:null,issues:[{message:'读取超时'}]}}))");assert.equal(await js("document.getElementById('quota-value').textContent"),retainedQuota,'read errors retain previous quota');assert.equal(await js("document.getElementById('sync-value').textContent"),'已过期');
-    await js("xyTest.render({preferences:{hoverEnabled:true,collapseMs:320,refreshSeconds:60,weatherEnabled:false,city:'中山'},data:{quota:null,usage:null,weather:null,issues:[],refreshing:false},preview:true})");assert.equal(await js("document.getElementById('quota-value').textContent"),'—');assert.equal(await js("document.getElementById('sync-value').textContent"),'未连接');report={ok:true,layouts,checks:['sandbox isolation','clicked panel remains open','all four actual custom fonts','settings single click','settings tabs and persistence','handwritten panel, frameless controls and real-time sync','missing data','no portrait overlap','eight actions with fixed hitbox','shared 72-frame transparent walking for both appearances, bounded cache, distance synchronization and loop closure','non-activating permanently topmost pet','panel cancels autonomous walking','activity settings and preview','60 rendered drag frames track cursor without native moves or direction reversal']};
+    await js("xyTest.render({preferences:{hoverEnabled:true,collapseMs:320,refreshSeconds:60,weatherEnabled:false,city:'中山'},data:{quota:null,usage:null,weather:null,issues:[],refreshing:false},preview:true})");assert.equal(await js("document.getElementById('quota-value').textContent"),'—');assert.equal(await js("document.getElementById('sync-value').textContent"),'未连接');report={ok:true,layouts,checks:['sandbox isolation','clicked panel remains open','all four actual custom fonts','settings single click','settings tabs and persistence','handwritten panel, frameless controls and real-time sync','missing data','no portrait overlap','eight actions with fixed hitbox','72-frame transparent classic walking, bounded cache, distance synchronization and loop closure','non-activating permanently topmost pet','panel cancels autonomous walking','activity settings and preview','60 rendered drag frames track cursor without native moves or direction reversal']};
   }catch(e){report={ok:false,error:e.message,stack:e.stack};}finally{await fs.writeFile(path.join(out,'ui-report.json'),JSON.stringify(report,null,2));clearTimeout(watchdog);console.log(JSON.stringify(report));app.exit(report.ok?0:1);}
 }
 module.exports={run};

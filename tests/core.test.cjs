@@ -18,3 +18,5 @@ test('weather invalid city produces actionable error',async()=>{const w=new Weat
 test('weather missing temperature is not replaced with example number',async()=>{const w=new Weather(async()=>({ok:true,json:async()=>({current:{}})}));await assert.rejects(w.read('中山'),/未提供温度/);});
 test('weather labels',()=>{assert.equal(description(0),'晴');assert.equal(description(61),'雨');assert.equal(description(95),'雷雨');});
 test('inherited cumulative counter in fork is not charged as a new response',async()=>{const dir=await fs.mkdtemp(path.join(os.tmpdir(),'xy-fork-'));try{const file=path.join(dir,'fork.jsonl');await fs.writeFile(file,JSON.stringify({type:'event_msg',timestamp:new Date().toISOString(),payload:{type:'token_count',info:{total_token_usage:{total_tokens:900000},last_token_usage:{total_tokens:150}}}}));const data=await parseFile(file);assert.equal(data.events[0].tokens,150);}finally{await fs.rm(dir,{recursive:true,force:true});}});
+
+test('obsolete appearance preferences are ignored',()=>{const result=normalize({character:'legacy'});assert.equal(Object.hasOwn(result,'character'),false);});

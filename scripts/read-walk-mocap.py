@@ -3,7 +3,7 @@ from pathlib import Path
 import re,json
 import numpy as np
 from scipy.spatial.transform import Rotation
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'artifacts/queen-walk-mocap'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'artifacts/walk-mocap'
 
 def read_bvh(path):
  text=path.read_text();hier,motion=text.split('MOTION',1);tok=re.findall(r'\{|\}|[^\s{}]+',hier);pos=0;joints=[];channel_total=0

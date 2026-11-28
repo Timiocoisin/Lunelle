@@ -1,4 +1,4 @@
-"""Retarget the queen's measured walk onto the original pastel chibi costume."""
+"""Export the measured walk for the classic character."""
 from pathlib import Path
 import json,math,hashlib,argparse
 import cv2,numpy as np
@@ -97,7 +97,7 @@ def limb(q,side):
  limit=.50 if delta>=0 else .20
  return thigh,shin,limit*math.tanh(delta/limit)
 
-# Identical arm filtering, elbow flex, wrist lag, and trunk angles to the queen.
+# Identical arm filtering, elbow flex, wrist lag, and trunk angles to the reference motion.
 arms={}
 for side in ['Left','Right']:
  def angles(a,b):
@@ -225,7 +225,7 @@ for j,i in enumerate(range(0,N,9)):sheet.alpha_composite(frames[i],((j%4)*W,(j//
 sheet.save(OUT/'contact-sheet.png')
 (OUT/'motion-audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
 (OUT/'root-coverage.json').write_text(json.dumps(root_coverage,indent=2),encoding='utf-8')
-meta={'version':22,'view':'right-side-profile','frames':72,'frameMs':20,'cycleMs':1440,'durationMs':1440,'width':W,'height':H,'gait':'CMU07_04:139-313, identical angles to queen','thighLength':THIGH,'shinLength':SHIN,'handSides':{'near':'Right','far':'Left','separateTextures':True,'projection':'side-profile'},'handTextureSha256':{side:hashlib.sha256((SOURCE/('arm-'+side.lower()+'.png')).read_bytes()).hexdigest() for side in ['Left','Right']},'handLength':HAND_LENGTH,'handWidthScale':HAND_WIDTH,'handScaleRatioRange':[min(hand_scale_ratios),max(hand_scale_ratios)],'handDeterminantRange':{side:[min(values),max(values)] for side,values in hand_determinants.items()},'sha256':hashlib.sha256((RUNTIME/'walk.webp').read_bytes()).hexdigest()}
+meta={'version':22,'view':'right-side-profile','frames':72,'frameMs':20,'cycleMs':1440,'durationMs':1440,'width':W,'height':H,'gait':'CMU07_04:139-313, identical angles to reference motion','thighLength':THIGH,'shinLength':SHIN,'handSides':{'near':'Right','far':'Left','separateTextures':True,'projection':'side-profile'},'handTextureSha256':{side:hashlib.sha256((SOURCE/('arm-'+side.lower()+'.png')).read_bytes()).hexdigest() for side in ['Left','Right']},'handLength':HAND_LENGTH,'handWidthScale':HAND_WIDTH,'handScaleRatioRange':[min(hand_scale_ratios),max(hand_scale_ratios)],'handDeterminantRange':{side:[min(values),max(values)] for side,values in hand_determinants.items()},'sha256':hashlib.sha256((RUNTIME/'walk.webp').read_bytes()).hexdigest()}
 meta.update(version=23,gait='CMU07_04:139-313, shared timing; contact-preserving knee retarget',torsoHeightFilter=dict(sigmaFrames=3,gain=.4,contactPreserving=True),footView='orthographic-side',projectedHipSeparation=14,farGroundOffset=-5)
 (RUNTIME/'walk.json').write_text(json.dumps(meta,indent=2),encoding='utf-8')
 print(json.dumps(meta));print('Exposed roots:',sum(x['exposedSamples'] for x in root_coverage))

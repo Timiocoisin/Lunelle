@@ -9,7 +9,7 @@ async function main(){
  const packaged=JSON.parse(asar.extractFile(archive,'package.json'));
  if(packaged.version!==version)throw Error('便携版版本过期，请先运行 npm run build -- --with-artwork');
  const files=new Set(asar.listPackage(archive).map(name=>name.replace(/\\/g,'/').replace(/^\//,'')));
- for(const file of ['assets/characters/classic/shared-walk/walk.webp','assets/characters/queen/v2/walk.webp']){
+ for(const file of ['assets/characters/classic/shared-walk/walk.webp']){
   if(!files.has(file))throw Error('角色素材不完整，请先运行 npm run build -- --with-artwork');
  }
  const nsis=path.join(root,'.local/installer-tools/nsis/nsis-bundle'),seven=path.join(root,'.local/installer-tools/7zip/7zip/bin/7za.exe');
